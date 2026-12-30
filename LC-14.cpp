@@ -27,5 +27,5 @@ public:
 
         // If all characters match, return the first string
         return strs[0];
-    }
+    }  
 };

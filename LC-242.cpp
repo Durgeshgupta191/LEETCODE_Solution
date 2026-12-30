@@ -1,5 +1,42 @@
 // Valid Anagram
+// Given two strings s and t, return true if t is an anagram of s, and false otherwise.
+// by using unordered_map for frequency counting
 
+class Solution {
+public:
+    bool isAnagram(string s, string t) {
+
+        unordered_map<char, int> freq;
+
+        // Check length
+        if(s.length() != t.length()) {
+            return false;
+        }
+
+        // Increase frequency
+        for(char ch : s) {
+            freq[ch]++;
+        }
+
+        // Decrease frequency
+        for(char ch : t) {
+            freq[ch]--;
+        }
+
+        // Check frequency
+        for(auto it : freq) {
+            if(it.second != 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+};
+
+
+//OR using vector for frequency counting
+//use vector<int> freq(26, 0) instead of unordered_map<char, int> freq
 class Solution {
     public:
         bool isAnagram(string s, string t) {

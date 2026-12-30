@@ -27,7 +27,7 @@ public:
 
         // Step 3: Reverse the suffix (right part)
         // This makes the permutation smallest possible
-        reverse(nums.begin() + i + 1, nums.end());
+        sort(nums.begin() + i + 1, nums.end());
     }
 };
 
